@@ -14,9 +14,10 @@ This project is about the second half of detection work: proving both directions
 ## What I built
 
 1. **Three Sigma rules**, each mapped to ATT&CK: encoded PowerShell (T1059.001), scheduled task creation (T1053.005), and Office spawning a shell (T1059.001, T1204.002).
-2. **33 sample events** across three JSONL files, using realistic Sysmon and Security log fields. 17 should fire, 16 should not.
+2. **30 sample events** across three JSONL files, using realistic Sysmon and Security log fields. 15 should fire, 15 should not.
 3. **A small Sigma evaluator** in Python, so the samples actually run the rule logic instead of being checked by eye.
-4. **Structure tests**, so a rule missing an id, a condition, or an ATT&CK tag fails before it is tested.
+4. **A capture script** that reads telemetry in a real export format (Sysmon event JSON, or CSV) and produces the sample events, with the analyst's labels kept separately.
+5. **Structure tests**, so a rule missing an id, a condition, or an ATT&CK tag fails before it is tested.
 
 ## Decisions worth explaining
 
@@ -26,6 +27,17 @@ This project is about the second half of detection work: proving both directions
 - **The matcher has its own tests.** A bug in the harness that returns true for everything would make all rules pass. Testing the tester closes that hole.
 - **The gap was documented, then fixed.** The first version recorded the end-of-line flag as a known gap in the sample file rather than pretending it did not exist. The fix adds a `selection_flags_at_end` selection and an `or` in the condition, and the sample flipped from "known gap" to a normal should-fire case. That is the loop the project is meant to show.
 - **False positives are written into each rule.** The `falsepositives` field and the README name them: admin scripts that encode commands, deployment tools, Office add-ins that call a script on purpose, installers that create scheduled tasks. Naming them is part of the rule, not an afterthought.
+
+## Sample events as a pipeline, not a pile of JSON
+
+The first version of this project had hand-written sample events, and said so in the limits. The problem with that is subtle: a hand-written event proves the rule matches the fields I chose to type, in the shape I chose to type them. Real telemetry does not arrive that way. Windows event JSON wraps the fields in a list of `{"@Name", "#text"}` pairs, puts the hostname in `System` rather than `EventData`, and carries a dozen fields the rule does not care about.
+
+So `scripts/capture.py` now turns an export into sample events. Two decisions came out of writing it:
+
+- **Labels are a separate file, keyed by record number.** Whether an event should fire is an analyst's judgement, and no exporter can supply it. Keeping it out of the telemetry means the capture can be re-exported without losing the labels, and it means an unlabelled record is an error instead of a silent "should not fire" — the failure mode that makes a detection suite look better than it is.
+- **The sample file is generated, and a test proves it.** `test_the_committed_sample_file_is_what_the_capture_produces` rebuilds the file from the stored capture and compares. Someone who edits the samples by hand now breaks a test that tells them how to regenerate it.
+
+The capture itself is still invented. The honest claim is narrower than "captured from a live endpoint": the events are made up, but they arrive in the shape a real Sysmon export uses, and the mapping from that shape is tested. Collecting one real capture is now a file swap rather than a rewrite.
 
 ## What the sample data shows
 
@@ -41,12 +53,12 @@ This project is about the second half of detection work: proving both directions
 
 ## Limits
 
-- Hand-written events, not captured logs. The rule logic is tested; the field names in a specific deployment are not.
+- Synthetic captures, not collected logs. The pipeline from export to sample event is tested, but the events themselves were invented in Sysmon's shape, so the field names of a specific deployment are still unproven.
 - Three rules is a demonstration, not coverage.
 - No measurement against historical data, so the false-positive rate is described in prose rather than numbers.
 
 ## Next steps I would take
 
-- Capture real Sysmon and Security logs from a lab VM running Atomic Red Team, and use those as samples.
+- Export one real capture from a lab VM running Atomic Red Team, drop it in `tests/captures/`, and label it. The script is already there; the missing piece is a machine with Sysmon on it.
 - Add a rule that uses `|re`, then extend the matcher, to show what the subset costs.
 - Count how often each rule fires on a week of normal lab activity, and tune from that rather than from intuition.

@@ -20,7 +20,7 @@ This lab takes three real techniques and does that work for each one: a rule, sa
 
 ## The sample data
 
-`tests/sample_events/` holds one JSONL file per rule, with **33 hand-written events** in total: 17 that should fire and 16 that should not. They use the fields a real Sysmon or Security log would carry (`Image`, `CommandLine`, `ParentImage`, `User`, `Computer`, `EventID`, `SubjectUserName`, `TaskName`), so the events look like a small company's endpoints rather than bare minimum test data.
+`tests/sample_events/` holds one JSONL file per rule, with **30 events** in total: 15 that should fire and 15 that should not. They use the fields a real Sysmon or Security log would carry (`Image`, `CommandLine`, `ParentImage`, `User`, `Computer`, `EventID`, `SubjectUserName`, `TaskName`), so the events look like a small company's endpoints rather than bare minimum test data.
 
 The should-not-fire events are the interesting half. They include benign look-alikes on purpose:
 
@@ -28,6 +28,28 @@ The should-not-fire events are the interesting half. They include benign look-al
 - `cmd.exe /c echo -enc` mentions the flag but is not PowerShell.
 - Word starting Word, or PowerShell starting Word, is normal activity that a sloppy parent-child rule would flag.
 - Event 4699 (task deleted) and 4702 (task updated) sit next to 4698 and are easy to match by accident.
+
+## Where the events come from
+
+Hand-written sample events prove that a rule matches the fields I happened to type. Real telemetry arrives wrapped in the collector's own structure: Windows event JSON buries the fields in a list of name/value pairs, and an EDR export is a CSV with its own headers.
+
+`scripts/capture.py` does that unwrapping. It reads an export in one of two formats and writes the flat event shape the rules are tested against:
+
+```bash
+python scripts/capture.py tests/captures/sysmon_office.json \
+    --format sysmon-json \
+    --labels tests/captures/sysmon_office.labels.json \
+    --out tests/sample_events/office_spawns_shell.jsonl
+```
+
+- `sysmon-json` is what `Get-WinEvent ... | ConvertTo-Json` produces for Sysmon event 1. A single event object, a list, and a flat `EventData` map are all accepted.
+- `csv` matches columns by name, so extra columns are ignored and a missing one is simply absent.
+
+Whether an event should fire is an analyst's judgement, so it lives in a **separate labels file**, keyed by record number. A record with no label is an error rather than a silent "should not fire", which is the mistake that makes a detection suite look better than it is.
+
+`tests/sample_events/office_spawns_shell.jsonl` is generated this way, and `tests/test_capture.py` regenerates it from the stored capture and compares. If someone edits that sample file by hand, the test fails and says how to rebuild it.
+
+The capture itself is still synthetic — the events are invented, in the shape a real Sysmon export uses. That is a smaller claim than "captured from a live endpoint", and the limitation section says so.
 
 ## A gap that was found and fixed
 
@@ -42,11 +64,12 @@ pip install -r requirements-dev.txt
 python -m pytest tests/ -v
 ```
 
-Three kinds of check run:
+Four kinds of check run:
 
 - `tests/test_rules.py` checks that each rule has the parts a Sigma rule needs: title, id, status, logsource, detection, level, an ATT&CK tag, and a condition.
 - `tests/test_rule_matching.py` runs each rule against its sample events.
 - The same file also tests the matcher itself, so a bug in the test harness fails loudly instead of quietly passing every rule.
+- `tests/test_capture.py` checks the capture script and proves the office-spawns sample file is still what the capture produces.
 
 Each rule must have a sample file, and each sample file must contain both should-fire and should-not-fire events, so a rule cannot be "tested" with only easy cases.
 
@@ -66,8 +89,10 @@ The same checks also run automatically on every push and pull request through Gi
 ```
 detections/sigma/   Sigma rules, one per technique
 tests/sample_events/ Sample events per rule, should-fire and should-not-fire
-tests/              Structure checks, the matcher, and the matcher's own tests
+tests/captures/     Telemetry in a real export format, plus the analyst's labels
+tests/              Structure checks, the matcher, the capture script, and their own tests
 tests/atomic/       Notes on running Atomic Red Team tests
+scripts/capture.py  Turns an export into sample events
 attack_mapping.md   Rule-to-technique table
 WRITEUP.md          What the project shows and what it doesn't
 LEARNING.md         Walkthrough of the rules and tests
@@ -80,6 +105,7 @@ Run Atomic Red Team tests only in an isolated lab VM that you own. Never run the
 ## Limitations
 
 - The rules are not tuned for a real environment. Each one lists the false positives it will still raise, and none of them has been run against real telemetry.
-- The sample events are hand-written, not captured from live Sysmon or Security logs. They prove the logic, not the field names in a specific deployment.
+- The sample events are synthetic. They arrive in Sysmon's real export shape and are reproducible from the stored capture, but they were not collected from a live endpoint, so they prove the logic and the field names of one exporter, not a specific deployment.
+- The capture script reads two formats. A collector that writes something else needs a new reader, which is a small change but not a free one.
 - The matcher is a small subset of Sigma. A rule using `|re`, `1 of sel*`, or field-existence checks will fail rather than run.
 - Three rules and three techniques is a demonstration, not coverage. Real detection content needs dozens of rules and a way to measure them against historical logs.

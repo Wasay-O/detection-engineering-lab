@@ -1,0 +1,219 @@
+[
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0142",
+        "TimeCreated": { "@SystemTime": "2026-01-04T09:12:33.1234567Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 09:12:33.123" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0001-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "4821" },
+          { "@Name": "Image", "#text": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe" },
+          { "@Name": "CommandLine", "#text": "powershell.exe -nop -w hidden -enc SQBFAFgA" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\alice.reyes\\Documents\\" },
+          { "@Name": "User", "#text": "CORP\\alice.reyes" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0001-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "3100" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"WINWORD.EXE\" /n \"C:\\Users\\alice.reyes\\Downloads\\invoice_2026.doc\"" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0050",
+        "TimeCreated": { "@SystemTime": "2026-01-04T10:41:02.0043210Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 10:41:02.004" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0002-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "5210" },
+          { "@Name": "Image", "#text": "C:\\Windows\\System32\\cmd.exe" },
+          { "@Name": "CommandLine", "#text": "cmd.exe /c whoami" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\maria.rossi\\Documents\\" },
+          { "@Name": "User", "#text": "CORP\\maria.rossi" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0002-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "4488" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCEL.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"EXCEL.EXE\" \"C:\\Users\\maria.rossi\\Downloads\\rates_q1.xlsm\"" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0088",
+        "TimeCreated": { "@SystemTime": "2026-01-04T11:05:47.8871000Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 11:05:47.887" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0003-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "6132" },
+          { "@Name": "Image", "#text": "C:\\Windows\\System32\\wscript.exe" },
+          { "@Name": "CommandLine", "#text": "wscript.exe C:\\Users\\bob.nakamura\\AppData\\Local\\Temp\\invoice.js" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Windows\\System32\\" },
+          { "@Name": "User", "#text": "CORP\\bob.nakamura" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0003-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "3980" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\OUTLOOK.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"OUTLOOK.EXE\"" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0050",
+        "TimeCreated": { "@SystemTime": "2026-01-04T12:20:11.5123000Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 12:20:11.512" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0004-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "7014" },
+          { "@Name": "Image", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE" },
+          { "@Name": "CommandLine", "#text": "WINWORD.EXE /n C:\\Users\\carol.diaz\\Documents\\report.docx" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\carol.diaz\\Documents\\" },
+          { "@Name": "User", "#text": "CORP\\carol.diaz" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0004-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "4488" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"WINWORD.EXE\" \"C:\\Users\\carol.diaz\\Documents\\index.docx\"" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0104",
+        "TimeCreated": { "@SystemTime": "2026-01-04T13:02:55.9002000Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 13:02:55.900" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0005-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "3344" },
+          { "@Name": "Image", "#text": "C:\\Windows\\System32\\cmd.exe" },
+          { "@Name": "CommandLine", "#text": "cmd.exe" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\noah.patel\\" },
+          { "@Name": "User", "#text": "CORP\\noah.patel" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0005-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "2210" },
+          { "@Name": "ParentImage", "#text": "C:\\Windows\\explorer.exe" },
+          { "@Name": "ParentCommandLine", "#text": "C:\\Windows\\Explorer.EXE" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0177",
+        "TimeCreated": { "@SystemTime": "2026-01-04T14:18:09.7744000Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 14:18:09.774" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0006-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "8123" },
+          { "@Name": "Image", "#text": "C:\\Program Files\\Adobe\\Acrobat\\AcroRd32.exe" },
+          { "@Name": "CommandLine", "#text": "AcroRd32.exe C:\\Users\\irene.kowalski\\Documents\\terms.pdf" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\irene.kowalski\\Documents\\" },
+          { "@Name": "User", "#text": "CORP\\irene.kowalski" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0006-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "5512" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"WINWORD.EXE\" \"C:\\Users\\irene.kowalski\\Downloads\\contract.docx\"" }
+        ]
+      }
+    }
+  },
+  {
+    "Event": {
+      "System": {
+        "Provider": { "@Name": "Microsoft-Windows-Sysmon", "@Guid": "{5770385f-c22a-43e0-bf4c-06f5698ffbd9}" },
+        "EventID": 1,
+        "Version": 5,
+        "Level": 4,
+        "Task": 1,
+        "Opcode": 0,
+        "Channel": "Microsoft-Windows-Sysmon/Operational",
+        "Computer": "WS-0209",
+        "TimeCreated": { "@SystemTime": "2026-01-04T15:44:30.2209000Z" }
+      },
+      "EventData": {
+        "Data": [
+          { "@Name": "UtcTime", "#text": "2026-01-04 15:44:30.220" },
+          { "@Name": "ProcessGuid", "#text": "{a1b2c3d4-0007-6a11-1200-000000000000}" },
+          { "@Name": "ProcessId", "#text": "9010" },
+          { "@Name": "Image", "#text": "C:\\Windows\\System32\\cmd.exe" },
+          { "@Name": "CommandLine", "#text": "cmd.exe /c dir" },
+          { "@Name": "CurrentDirectory", "#text": "C:\\Users\\grace.lin\\Documents\\" },
+          { "@Name": "User", "#text": "CORP\\grace.lin" },
+          { "@Name": "IntegrityLevel", "#text": "Medium" },
+          { "@Name": "ParentProcessGuid", "#text": "{a1b2c3d4-0007-6a11-1000-000000000000}" },
+          { "@Name": "ParentProcessId", "#text": "4700" },
+          { "@Name": "ParentImage", "#text": "C:\\Program Files\\Microsoft Office\\root\\Office16\\EXCELADDIN.EXE" },
+          { "@Name": "ParentCommandLine", "#text": "\"EXCELADDIN.EXE\" /background" }
+        ]
+      }
+    }
+  }
+]
