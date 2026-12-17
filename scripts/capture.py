@@ -49,9 +49,13 @@ EVENT_FIELDS = ["Image", "CommandLine", "ParentImage", "User", "Computer"]
 def _flatten_event_data(data):
     """Returns the Sysmon EventData as a plain dict.
 
-    Handles both shapes seen in the wild: a list of {"@Name", "#text"} pairs,
-    and a map of field name to value.
+    Handles the shapes seen in the wild:
+      - {"Data": [{"@Name": "Image", "#text": "..."}, ...]}  (ConvertTo-Json)
+      - {"Data": {"Image": "..."}}                            (some exporters)
+      - {"Image": "..."}                                      (already flat)
     """
+    if isinstance(data, dict) and "Data" in data:
+        return _flatten_event_data(data["Data"])
     if isinstance(data, list):
         flat = {}
         for item in data:
