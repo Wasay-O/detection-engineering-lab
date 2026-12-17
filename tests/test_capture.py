@@ -79,7 +79,7 @@ def test_csv_exports_are_matched_by_column_name(tmp_path):
     path = tmp_path / "export.csv"
     path.write_text(
         "Computer,User,Image,CommandLine,Extra\n"
-        "WS-0001,CORP\\\\ana,C:\\\\Windows\\\\System32\\\\cmd.exe,cmd.exe /c whoami,ignored\n",
+        "WS-0001,CORP\\ana,C:\\Windows\\System32\\cmd.exe,cmd.exe /c whoami,ignored\n",
         encoding="utf-8",
     )
     events = capture.convert(capture.load_records(path, "csv"), "csv")
